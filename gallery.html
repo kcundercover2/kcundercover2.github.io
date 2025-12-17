@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery | Kelann Carrington</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body class="gallery-body">
+
+  <header class="gallery-topbar">
+    <div class="site-wrap topbar-wrap">
+      <a href="index.html" class="topbar-left">KELANN CARRINGTON</a>
+    </header>
+
+    
+    <main class="site-wrap">
+
+      
+      <section class="my-work" id="characters">
+        <div class="mw-head">
+          <h2 class="section-title">CHARACTER DESIGN</h2>
+          <div class="mw-tabs"><span class="mw-rule"></span></div>
+        </div>
+
+        <div class="gallery-grid">
+          <a href="#" class="tile js-lightbox-item" data-group="characters" data-full="Chara1.jpg">
+            <img src="Chara1-large.jpg" alt="Character design 1">
+          </a>
+          <a href="#" class="tile js-lightbox-item" data-group="characters" data-full="Chara2-large.jpg">
+            <img src="Chara2.jpg" alt="Character design 2">
+          </a>
+          <a href="#" class="tile js-lightbox-item" data-group="characters" data-full="Chara3-large.jpg">
+            <img src="Chara3.jpg" alt="Character design 3">
+          </a>
+          <a href="#" class="tile js-lightbox-item" data-group="characters" data-full="Chara4-large.jpeg">
+            <img src="Chara4.jpeg" alt="Character design 4">
+          </a>
+        </div>
+      </section>
+
+      
+      <section class="my-work" id="illustration">
+        <div class="mw-head">
+          <h2 class="section-title">ILLUSTRATION</h2>
+          <div class="mw-tabs"><span class="mw-rule"></span></div>
+        </div>
+
+        <div class="gallery-grid">
+          <a href="#" class="tile js-lightbox-item" data-group="illustration" data-full="Pic1-large.png">
+            <img src="Pic1.png" alt="Illustration 1">
+          </a>
+          <a href="#" class="tile js-lightbox-item" data-group="illustration" data-full="Pic3-large.jpg">
+            <img src="Pic3.jpg" alt="Illustration 2">
+          </a>
+          <a href="#" class="tile js-lightbox-item" data-group="illustration" data-full="Pic4-large.jpg">
+            <img src="Pic4.jpg" alt="Illustration 3">
+          </a>
+        </div>
+      </section>
+
+      
+      <section class="my-work" id="graphic-design">
+        <div class="mw-head">
+          <h2 class="section-title">GRAPHIC DESIGN</h2>
+          <div class="mw-tabs"><span class="mw-rule"></span></div>
+        </div>
+
+        <div class="gallery-grid">
+          <a href="#" class="tile js-lightbox-item" data-group="graphic" data-full="gd1-large.jpg">
+            <img src="gd1.jpg" alt="Graphic design 1">
+          </a>
+          <a href="#" class="tile js-lightbox-item" data-group="graphic" data-full="gd2-large.jpg">
+            <img src="gd2.jpg" alt="Graphic design 2">
+          </a>
+          <a href="#" class="tile js-lightbox-item" data-group="graphic" data-full="gd3-large.jpg">
+            <img src="gd3.jpg" alt="Graphic design 3">
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="gallery-footer">© 2025 Kelann Carrington</footer>
+
+    
+    <div class="lb" id="lightbox" aria-hidden="true">
+      <button class="lb__close" aria-label="Close">&times;</button>
+      <button class="lb__arrow lb__prev" aria-label="Previous">&#10094;</button>
+      <img class="lb__img" alt="">
+      <button class="lb__arrow lb__next" aria-label="Next">&#10095;</button>
+    </div>
+
+  </div>
+</header>
+<script>
+  (() => {
+    const lb = document.getElementById('lightbox');
+    const lbImg = lb.querySelector('.lb__img');
+    const btnClose = lb.querySelector('.lb__close');
+    const btnPrev = lb.querySelector('.lb__prev');
+    const btnNext = lb.querySelector('.lb__next');
+
+    const items = Array.from(document.querySelectorAll('.js-lightbox-item'));
+    if (!items.length) return;
+
+    const groups = {};
+    items.forEach((el) => {
+      const g = el.dataset.group || 'default';
+      (groups[g] ||= []).push(el);
+    });
+
+    let currentGroup = 'default';
+    let idx = 0;
+
+    function show(i){
+      const groupEls = groups[currentGroup];
+      idx = (i + groupEls.length) % groupEls.length;
+      const el = groupEls[idx];
+      const img = el.querySelector('img');
+      const full = el.dataset.full;
+      lbImg.src = full || (img ? img.src : '');
+      lbImg.alt = (img && img.alt) ? img.alt : 'Artwork';
+      lb.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      lb.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLB(){
+      lb.classList.remove('is-open');
+      document.body.style.overflow = '';
+      lb.setAttribute('aria-hidden', 'true');
+      setTimeout(() => { lbImg.src = ''; }, 120);
+    }
+
+    function next(){ show(idx + 1); }
+    function prev(){ show(idx - 1); }
+
+    for (const [groupName, els] of Object.entries(groups)) {
+      els.forEach((el, i) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          currentGroup = groupName;
+          show(i);
+        });
+      });
+    }
+
+    btnClose.addEventListener('click', closeLB);
+    btnNext.addEventListener('click', next);
+    btnPrev.addEventListener('click', prev);
+
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) closeLB();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLB();
+      if (e.key === 'ArrowRight') next();
+      if (e.key === 'ArrowLeft') prev();
+    });
+  })();
+</script>
+
+</body>
+</html>

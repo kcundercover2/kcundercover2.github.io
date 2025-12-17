@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Kelann Carrington</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="subpage-header">
+    <div class="site-wrap">
+
+      <div class="hero-top">
+        <span class="menu-text">MENU</span>
+        <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <nav id="mobileNav" class="mobile-nav" hidden>
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="gallery.html">GALLERY</a></li>
+          <li><a href="aboutme.html">ABOUT</a></li>
+        </ul>
+      </nav>
+
+      <h1 class="home-section-title" style="text-align:center;">ABOUT ME</h1>
+
+    </div>
+  </header>
+
+  <div class="site-wrap">
+
+    <section class="about-inner">
+      <div class="about-text">
+        <p>
+         A Designer, Illustrator, Gamer, Animator,
+         Ive grown up watching cartoons, anime and Broadway Shows.
+         That made me fall in love with art and animation 
+         and I wanted to make my own, Ive been drawing for
+         4-7 years now and there is still more to learn! 
+
+       </p>
+
+       <p>
+        I post regularly on TikTok, Instagram, and X(Twitter),
+        and I also stream art process live on Twitch and Games!.
+      </p>
+
+      <p>
+        My commissions are currently open if you are interested!~
+      </p>
+      <li><a href="https://casuallucifer.carrd.co/" target="_blank">Commission Sheet</a></li>
+    </div>
+
+    <div class="about-image">
+      <img src="avatar7.jpg" alt="Kelann Portrait">
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const burger = document.querySelector(".hamburger");
+  const nav = document.getElementById("mobileNav");
+  burger.addEventListener("click", () => {
+    const open = burger.classList.toggle("is-active");
+    nav.hidden = !open;
+  });
+</script>
+
+</body>
+</html>
+
